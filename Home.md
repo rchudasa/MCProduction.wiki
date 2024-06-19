@@ -1,19 +1,19 @@
 Welcome to the MCProduction wiki
 
-0. Connect to lxplus6.
-1. Set CMSSW environment, pull modifications in reconstruction, build:
-
+0. Login to LPC el8 cluster.
+1. To use the slc7 environment use ```cmssw-el7 --bind /uscms_data/d1/[Your username] --bind /uscms_data/d2/```
+2. Setup the CMSSW enviorment using
 ```
-cd CMSSW_10_3_2/src
+cmsrel CMSSW_10_6_20
+cd CMSSW_10_6_20/src
 cmsenv
-git cms-merge-topic rchudasa:LightByLightMod_1032
+git clone https://github.com/rchudasa/MCProduction.git
 scram b -j8
 ```
+3. Prepare scripts and submit jobs:
 
-2. Prepare scripts and submit jobs:
-
-* Go to the correct directory depending on the step you want to run:
-	`MC_reconstruction/reco_step/sample_type/`
+* Go to the correct directory depending on the physics process you want to generate and reconstruct:
+	`MC_reconstruction/E2E_TauClassifier/`
 * In _crabConfig.py_ check and modify if needed the following:
 	* name for the dataset you want to process (ideally followig convension used for all the other samples):
 	```
