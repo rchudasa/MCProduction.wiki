@@ -25,6 +25,10 @@ Step 2: Command used to generate Digi-reco script:
 ```
 The above digi-reco script does not include 2018 HLT menu, therefore to add the trigger menu properly, use the following steps instead of step 2. 
 
-Step 2: Setupo the CMSSW to include HLT
+Updated step2: 
+```
+cmsDriver.py  --python_filename HToAA4Tau_DIGIPremix_cfg.py --eventcontent PREMIXRAW --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM-DIGI --fileout file:HToAA4Tau_DIGIPremix.root --pileup_input "dbs:/Neutrino_E-10_gun/RunIISummer20ULPrePremix-UL18_106X_upgrade2018_realistic_v11_L1v1-v2/PREMIX" --conditions 106X_upgrade2018_realistic_v11_L1v1 --step DIGI,DATAMIX,L1,DIGI2RAW --procModifiers premix_stage2 --geometry DB:Extended --filein file:TOP-RunIISummer20UL18SIM-00003.root --datamix PreMix --era Run2_2018 --runUnscheduled --no_exec --mc -n $100
+```
+Step 3: Setup the CMSSW to include HLT
 
 
